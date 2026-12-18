@@ -44,6 +44,7 @@ class ChatProxyController extends Controller
                 $endUser,
                 config('raraxuan.chat.template') ?: null,
                 $this->context->variablesFor($request->user()),
+                agent: config('raraxuan.chat.agent') ?: null,
             ),
         ], 201));
     }

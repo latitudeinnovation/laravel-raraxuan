@@ -30,6 +30,11 @@ return [
         // Optional prompt template (slug) whose system prompt and model the chat uses.
         'template' => env('RARAXUAN_CHAT_TEMPLATE'),
 
+        // Optional agent (slug): its instructions, model, skills and only its own connected apps.
+        // Takes the place of the template. Without one, the chat gets every connected app of the
+        // API key's organization (a problem when staging and production apps share one).
+        'agent' => env('RARAXUAN_CHAT_AGENT'),
+
         // Fixed template variables. Per-user values: Raraxuan::chatVariablesUsing(...).
         'variables' => [],
 

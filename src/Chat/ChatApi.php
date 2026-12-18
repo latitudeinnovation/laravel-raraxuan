@@ -28,10 +28,12 @@ class ChatApi
      * @param  array<string, mixed>  $variables
      * @return array<string, mixed>
      */
-    public function createConversation(string $endUser, ?string $template = null, array $variables = [], ?string $title = null): array
+    public function createConversation(string $endUser, ?string $template = null, array $variables = [], ?string $title = null, ?string $agent = null): array
     {
+        // An agent brings its own instructions, model and connected apps: Raraxuan takes one or the other.
         $payload = array_filter([
-            'template' => $template,
+            'agent' => $agent,
+            'template' => filled($agent) ? null : $template,
             'variables' => $variables === [] ? null : $variables,
             'title' => $title,
         ], fn (mixed $value): bool => $value !== null && $value !== '');

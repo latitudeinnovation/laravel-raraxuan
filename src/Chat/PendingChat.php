@@ -172,6 +172,7 @@ class PendingChat
                 $this->endUser(),
                 $this->template ?? (config('raraxuan.chat.template') ?: null),
                 $this->variables ?? $this->context->variablesFor($this->user),
+                agent: config('raraxuan.chat.agent') ?: null,
             );
 
             $this->conversationId = $conversation['id'];

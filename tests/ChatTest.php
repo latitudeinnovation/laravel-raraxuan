@@ -63,6 +63,18 @@ class ChatTest extends TestCase
             && $request['variables'] === ['company' => 'Acme', 'customer' => 'Ana']);
     }
 
+    public function test_a_configured_agent_takes_the_place_of_the_template(): void
+    {
+        config(['raraxuan.chat.agent' => 'support-agent']);
+        Http::fake([self::API.'/conversations' => Http::response(['success' => true, 'data' => ['conversation' => ['id' => 'conv_abc']]], 201)]);
+
+        $this->actingAs($this->user(7))
+            ->postJson('/raraxuan/chat/conversations', ['agent' => 'admin-agent'])
+            ->assertCreated();
+
+        Http::assertSent(fn (Request $request): bool => $request['agent'] === 'support-agent' && ! isset($request['template']));
+    }
+
     public function test_the_browser_cannot_choose_the_end_user(): void
     {
         Http::fake([self::API.'/*' => Http::response(['success' => true, 'data' => ['conversation' => ['id' => 'conv_abc', 'messages' => []]]])]);

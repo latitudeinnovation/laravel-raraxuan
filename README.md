@@ -78,6 +78,7 @@ RARAXUAN_CHAT_ENABLED=true
 
 # Optional
 RARAXUAN_CHAT_TEMPLATE=support-bot   # a Raraxuan prompt template: its system prompt and model are used
+RARAXUAN_CHAT_AGENT=support          # or a Raraxuan agent (instead of the template): only its own connected apps
 RARAXUAN_CHAT_TITLE="Support"
 ```
 
